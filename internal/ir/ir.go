@@ -105,6 +105,7 @@ const (
 	SuffixNone   Suffix = ""
 	SuffixBucket Suffix = "_bucket"
 	SuffixCount  Suffix = "_count"
+	SuffixSum    Suffix = "_sum"
 )
 
 // Series is a metric selector.
@@ -121,6 +122,8 @@ func (s Series) Name(n semconv.Naming) string {
 		return s.Metric.Bucket(n)
 	case SuffixCount:
 		return s.Metric.Count(n)
+	case SuffixSum:
+		return s.Metric.Sum(n)
 	}
 	return s.Metric.Base(n)
 }

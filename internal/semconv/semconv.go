@@ -316,3 +316,6 @@ func (m Metric) Bucket(n Naming) string { return m.Base(n) + "_bucket" }
 
 // Count returns the histogram _count series name.
 func (m Metric) Count(n Naming) string { return m.Base(n) + "_count" }
+
+// Sum returns the histogram _sum series name.
+func (m Metric) Sum(n Naming) string { return m.Base(n) + "_sum" }
