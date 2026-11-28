@@ -205,3 +205,27 @@ datasource variable is the only variable.
   image, or do you want a different registry or org?
 - **G4 `$model` variable:** keep this one source-label variable, or ship
   with the datasource variable only?
+
+## 10. Implementation notes (Phase 2)
+
+These are the changes from the text above, made while implementing:
+
+- **Overview links.** The overview table has no per-row link to the spec
+  dashboard. A Grafana data link can't map `sloe_id` to a different
+  dashboard UID per row. Every sloe dashboard has a tag-based "SLO dashboards"
+  menu instead.
+- **Detail panels for evalScore, evalCoverage and judgeAgreement.** These
+  plot `1 - sloe:sli_error:ratio_rate1h`. That's the recorded ratio, so the
+  panel matches the SLI exactly. Recomputing it from raw counters wouldn't
+  guarantee that.
+- **The `$model` variable** reads `label_values()` from the first SLO whose
+  source metric carries `gen_ai.request.model`. A spec where no metric carries
+  it gets no `model` variable.
+- **No live import check yet.** In the implementation session, starting
+  local Prometheus and Grafana servers was blocked by the environment's
+  permission policy. The dashboards are covered by the golden, query-reference
+  and structural tests. A real import and query check is part of the Phase 3
+  compose e2e.
+- **Images.** These are built with GoReleaser `dockers_v2`, a single
+  multi-platform build. That replaces the per-arch `dockers` plus
+  `docker_manifests` pair named in section 7. The base image is pinned by digest.
