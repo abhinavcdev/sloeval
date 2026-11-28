@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 
 	"github.com/abhinavcdev/sloeval/internal/backend/alertmanager"
+	"github.com/abhinavcdev/sloeval/internal/backend/grafana"
 	"github.com/abhinavcdev/sloeval/internal/backend/prometheus"
 	"github.com/abhinavcdev/sloeval/internal/diag"
 	"github.com/abhinavcdev/sloeval/internal/ir"
@@ -28,6 +29,8 @@ Validates the specs, then writes:
   <dir>/prometheus/<id>.rules.yaml   recording rules and alerts
   <dir>/prometheus/<id>.test.yaml    promtool unit tests for every alert
   <dir>/alertmanager/routes.yaml     routing snippet with placeholder receivers
+  <dir>/grafana/<id>.json            one dashboard per spec
+  <dir>/grafana/overview.json        one dashboard across all specs
 
 <id> is metadata.name, or <namespace>.<name>. Nothing is written if any
 spec has errors. Other files in <dir> are left alone.
@@ -98,11 +101,23 @@ Flags:
 			fmt.Fprintf(env.Stderr, "sloe generate: %s: %v\n", s.ID, err)
 			return ExitError
 		}
+		dash, err := grafana.Marshal(grafana.Spec(s, grafana.Options{Naming: n}))
+		if err != nil {
+			fmt.Fprintf(env.Stderr, "sloe generate: %s: %v\n", s.ID, err)
+			return ExitUsage
+		}
 		dir := filepath.Join(*outDir, "prometheus")
 		files = append(files,
 			file{filepath.Join(dir, ruleFile), rules},
-			file{filepath.Join(dir, s.ID+".test.yaml"), tests})
+			file{filepath.Join(dir, s.ID+".test.yaml"), tests},
+			file{filepath.Join(*outDir, "grafana", s.ID+".json"), dash})
 	}
+	overview, err := grafana.Marshal(grafana.Overview(specs))
+	if err != nil {
+		fmt.Fprintf(env.Stderr, "sloe generate: %v\n", err)
+		return ExitUsage
+	}
+	files = append(files, file{filepath.Join(*outDir, "grafana", "overview.json"), overview})
 	routes, err := alertmanager.Routes(specs)
 	if err != nil {
 		fmt.Fprintf(env.Stderr, "sloe generate: %v\n", err)

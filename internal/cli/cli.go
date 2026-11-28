@@ -33,7 +33,7 @@ Usage:
 
 Commands:
   validate   Check AISLO spec files and report problems
-  generate   Generate Prometheus rules, promtool tests and Alertmanager routes
+  generate   Generate Prometheus rules, promtool tests, Alertmanager routes and Grafana dashboards
   version    Print the sloe version
 
 Run "sloe <command> -h" for command flags.

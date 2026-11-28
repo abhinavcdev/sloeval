@@ -2,6 +2,7 @@ package cli
 
 import (
 	"bytes"
+	"encoding/json"
 	"os"
 	"path/filepath"
 	"strings"
@@ -48,6 +49,14 @@ func TestGenerateMatchesBackendGoldens(t *testing.T) {
 			want, _ := os.ReadFile("../backend/alertmanager/testdata/example-support-agent.golden.yaml")
 			if !bytes.Equal(got, want) {
 				t.Error("routes.yaml differs from the backend golden")
+			}
+			gotDash, _ := os.ReadFile(filepath.Join(out, "grafana", "support.support-agent.json"))
+			wantDash, _ := os.ReadFile(filepath.Join("../backend/grafana/testdata/golden", tt.golden, "support.support-agent.json"))
+			if len(gotDash) == 0 || !bytes.Equal(gotDash, wantDash) {
+				t.Error("dashboard differs from the backend golden")
+			}
+			if ov, err := os.ReadFile(filepath.Join(out, "grafana", "overview.json")); err != nil || !json.Valid(ov) {
+				t.Errorf("overview.json missing or invalid: %v", err)
 			}
 			if _, err := os.Stat(keep); err != nil {
 				t.Error("generate removed an unrelated file")
