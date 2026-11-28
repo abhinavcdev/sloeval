@@ -41,3 +41,25 @@ jobs:
       - uses: actions/checkout@v4
       - run: ./hack/install-promtool.sh 3.5.0 .tools
       - run: make promtool-check PROMTOOL=.tools/promtool
+
+  release-snapshot:
+    # Builds every release artifact (binaries, archives, SBOMs, images)
+    # without publishing, so release breakage shows up before a tag.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: docker/setup-qemu-action@v4
+      - uses: docker/setup-buildx-action@v4
+      - uses: anchore/sbom-action/download-syft@v0.24.4
+        with:
+          syft-version: v1.57.2
+      - uses: goreleaser/goreleaser-action@v7
+        with:
+          distribution: goreleaser
+          version: v2.20.3
+          args: release --snapshot --clean --skip=publish

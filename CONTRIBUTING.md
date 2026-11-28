@@ -59,3 +59,15 @@ All semconv names live in `internal/semconv/semconv.go`. Do not hard-code a
 
 By contributing you agree that your contributions are licensed under the
 Apache License 2.0.
+
+## Releases
+
+Releases are built by GoReleaser (`.goreleaser.yaml`) when a `v*` tag is
+pushed (`.github/workflows/release.yml`). A release contains:
+- binaries for linux, darwin and windows on amd64 and arm64;
+- archives, `checksums.txt`, and an SPDX SBOM per archive (syft);
+- the multi-arch image `ghcr.io/k8capsule/sloe`.
+
+CI runs the same build as a snapshot on every push, without publishing. To
+try it locally: `goreleaser release --snapshot --clean --skip=publish,docker`.
+Maintainers create tags; they are never pushed by automation.
