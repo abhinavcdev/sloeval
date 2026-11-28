@@ -6,7 +6,7 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/abhinavcdev/sloeval/pkg/api/v1alpha1"
+	"github.com/k8capsule/sloeval/pkg/api/v1alpha1"
 )
 
 // Camel converts "support-agent" to "SupportAgent" and "ttft" to "Ttft".

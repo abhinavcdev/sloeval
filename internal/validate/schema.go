@@ -12,11 +12,11 @@ import (
 	"github.com/santhosh-tekuri/jsonschema/v6"
 	"github.com/santhosh-tekuri/jsonschema/v6/kind"
 
-	"github.com/abhinavcdev/sloeval/internal/diag"
-	"github.com/abhinavcdev/sloeval/internal/spec"
-	"github.com/abhinavcdev/sloeval/internal/suggest"
-	"github.com/abhinavcdev/sloeval/pkg/api/v1alpha1"
-	"github.com/abhinavcdev/sloeval/pkg/api/v1alpha1/schema"
+	"github.com/k8capsule/sloeval/internal/diag"
+	"github.com/k8capsule/sloeval/internal/spec"
+	"github.com/k8capsule/sloeval/internal/suggest"
+	"github.com/k8capsule/sloeval/pkg/api/v1alpha1"
+	"github.com/k8capsule/sloeval/pkg/api/v1alpha1/schema"
 )
 
 var (

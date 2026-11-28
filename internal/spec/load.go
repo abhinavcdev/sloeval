@@ -13,7 +13,7 @@ import (
 
 	"go.yaml.in/yaml/v3"
 
-	"github.com/abhinavcdev/sloeval/internal/diag"
+	"github.com/k8capsule/sloeval/internal/diag"
 )
 
 // Pos is a 1-based source position.

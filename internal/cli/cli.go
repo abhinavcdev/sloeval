@@ -12,8 +12,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/abhinavcdev/sloeval/internal/diag"
-	"github.com/abhinavcdev/sloeval/internal/validate"
+	"github.com/k8capsule/sloeval/internal/diag"
+	"github.com/k8capsule/sloeval/internal/validate"
 )
 
 // Exit codes.

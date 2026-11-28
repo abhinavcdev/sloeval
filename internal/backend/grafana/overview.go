@@ -6,8 +6,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/abhinavcdev/sloeval/internal/backend/prometheus"
-	"github.com/abhinavcdev/sloeval/internal/ir"
+	"github.com/k8capsule/sloeval/internal/backend/prometheus"
+	"github.com/k8capsule/sloeval/internal/ir"
 )
 
 // OverviewUID is the UID of the overview dashboard.

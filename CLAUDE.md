@@ -63,6 +63,7 @@ docs/prompts/             per-phase task prompts
 ## Decisions from design 0001 (accepted)
 
 - API group `sloeval.com` (the project's domain). Version `v1alpha1`, kind `AISLO`.
+- Go module: `github.com/k8capsule/sloeval` (the repo moves to the k8capsule org; decided 2026-11-29).
 - Container image: `ghcr.io/k8capsule/sloe` (GoReleaser dockers_v2, distroless static, pinned digest).
 - Releases: GoReleaser v2 on v* tags; CI snapshot build on every push. Only the owner tags.
 - SLI kind is a keyed one-of under `sli:` (exactly one of latency, errorRatio,

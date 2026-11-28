@@ -31,7 +31,7 @@ Metric names follow the
 **1. Install.** Use a release binary, the container image, or Go:
 
 ```sh
-go install github.com/abhinavcdev/sloeval/cmd/sloe@latest
+go install github.com/k8capsule/sloeval/cmd/sloe@latest
 # or
 docker run --rm -v "$PWD:/work" -w /work ghcr.io/k8capsule/sloe:latest validate specs/
 ```

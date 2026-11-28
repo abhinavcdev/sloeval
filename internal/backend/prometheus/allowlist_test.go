@@ -9,8 +9,8 @@ import (
 
 	"go.yaml.in/yaml/v3"
 
-	"github.com/abhinavcdev/sloeval/internal/labels"
-	"github.com/abhinavcdev/sloeval/internal/semconv"
+	"github.com/k8capsule/sloeval/internal/labels"
+	"github.com/k8capsule/sloeval/internal/semconv"
 )
 
 // matcherRe finds label matchers in PromQL and promtool series notation:

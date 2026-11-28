@@ -10,7 +10,7 @@ import (
 
 	"go.yaml.in/yaml/v3"
 
-	"github.com/abhinavcdev/sloeval/internal/ir"
+	"github.com/k8capsule/sloeval/internal/ir"
 )
 
 // Header starts the generated file.

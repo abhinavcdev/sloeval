@@ -3,7 +3,7 @@ package ir
 import (
 	"encoding/json"
 
-	"github.com/abhinavcdev/sloeval/pkg/api/v1alpha1"
+	"github.com/k8capsule/sloeval/pkg/api/v1alpha1"
 )
 
 func decodeForTest(v any) (*v1alpha1.AISLO, error) {

@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/abhinavcdev/sloeval/internal/golden"
+	"github.com/k8capsule/sloeval/internal/golden"
 )
 
 // TestDocs keeps docs/labels.md in sync with the allowlist.

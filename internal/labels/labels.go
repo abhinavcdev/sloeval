@@ -12,8 +12,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/abhinavcdev/sloeval/internal/semconv"
-	"github.com/abhinavcdev/sloeval/internal/suggest"
+	"github.com/k8capsule/sloeval/internal/semconv"
+	"github.com/k8capsule/sloeval/internal/suggest"
 )
 
 // Entry is one allowlisted key with the reason its cardinality is bounded.

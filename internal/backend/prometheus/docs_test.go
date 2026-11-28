@@ -6,11 +6,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/abhinavcdev/sloeval/internal/golden"
-	"github.com/abhinavcdev/sloeval/internal/ir"
-	"github.com/abhinavcdev/sloeval/internal/semconv"
-	"github.com/abhinavcdev/sloeval/internal/sli"
-	"github.com/abhinavcdev/sloeval/internal/validate"
+	"github.com/k8capsule/sloeval/internal/golden"
+	"github.com/k8capsule/sloeval/internal/ir"
+	"github.com/k8capsule/sloeval/internal/semconv"
+	"github.com/k8capsule/sloeval/internal/sli"
+	"github.com/k8capsule/sloeval/internal/validate"
 )
 
 type refEntry struct {

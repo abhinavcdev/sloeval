@@ -6,7 +6,7 @@ decisions in section 8. Mark its status "accepted". Approved dependencies:
 
 Tasks, one or more small commits each:
 2. Scaffold:
-   - go.mod: module `github.com/abhinavcdev/sloeval`, go 1.24.
+   - go.mod: module `github.com/k8capsule/sloeval`, go 1.24.
    - Makefile targets: build, test, lint, golden (regenerate with -update), promtool-check.
    - .golangci.yml.
    - GitHub Actions jobs: lint, test (with -race), promtool. The promtool job installs a

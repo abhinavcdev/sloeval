@@ -9,12 +9,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/abhinavcdev/sloeval/internal/diag"
-	"github.com/abhinavcdev/sloeval/internal/labels"
-	"github.com/abhinavcdev/sloeval/internal/semconv"
-	"github.com/abhinavcdev/sloeval/internal/sli"
-	"github.com/abhinavcdev/sloeval/internal/spec"
-	"github.com/abhinavcdev/sloeval/pkg/api/v1alpha1"
+	"github.com/k8capsule/sloeval/internal/diag"
+	"github.com/k8capsule/sloeval/internal/labels"
+	"github.com/k8capsule/sloeval/internal/semconv"
+	"github.com/k8capsule/sloeval/internal/sli"
+	"github.com/k8capsule/sloeval/internal/spec"
+	"github.com/k8capsule/sloeval/pkg/api/v1alpha1"
 )
 
 const (

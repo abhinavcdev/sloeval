@@ -6,10 +6,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/abhinavcdev/sloeval/internal/golden"
-	"github.com/abhinavcdev/sloeval/internal/ir"
-	"github.com/abhinavcdev/sloeval/internal/semconv"
-	"github.com/abhinavcdev/sloeval/internal/validate"
+	"github.com/k8capsule/sloeval/internal/golden"
+	"github.com/k8capsule/sloeval/internal/ir"
+	"github.com/k8capsule/sloeval/internal/semconv"
+	"github.com/k8capsule/sloeval/internal/validate"
 )
 
 type specCase struct {

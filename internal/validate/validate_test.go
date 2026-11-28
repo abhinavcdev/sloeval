@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/abhinavcdev/sloeval/internal/diag"
-	"github.com/abhinavcdev/sloeval/internal/golden"
+	"github.com/k8capsule/sloeval/internal/diag"
+	"github.com/k8capsule/sloeval/internal/golden"
 )
 
 // TestCases validates every testdata/cases/*.yaml file and compares the

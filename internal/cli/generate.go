@@ -7,13 +7,13 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/abhinavcdev/sloeval/internal/backend/alertmanager"
-	"github.com/abhinavcdev/sloeval/internal/backend/grafana"
-	"github.com/abhinavcdev/sloeval/internal/backend/prometheus"
-	"github.com/abhinavcdev/sloeval/internal/diag"
-	"github.com/abhinavcdev/sloeval/internal/ir"
-	"github.com/abhinavcdev/sloeval/internal/semconv"
-	"github.com/abhinavcdev/sloeval/internal/validate"
+	"github.com/k8capsule/sloeval/internal/backend/alertmanager"
+	"github.com/k8capsule/sloeval/internal/backend/grafana"
+	"github.com/k8capsule/sloeval/internal/backend/prometheus"
+	"github.com/k8capsule/sloeval/internal/diag"
+	"github.com/k8capsule/sloeval/internal/ir"
+	"github.com/k8capsule/sloeval/internal/semconv"
+	"github.com/k8capsule/sloeval/internal/validate"
 )
 
 func runGenerate(args []string, env Env) int {

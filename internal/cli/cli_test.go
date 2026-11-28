@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/abhinavcdev/sloeval/internal/golden"
+	"github.com/k8capsule/sloeval/internal/golden"
 )
 
 func run(t *testing.T, stdin string, args ...string) (code int, stdout, stderr string) {

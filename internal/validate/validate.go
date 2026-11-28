@@ -8,9 +8,9 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/abhinavcdev/sloeval/internal/diag"
-	"github.com/abhinavcdev/sloeval/internal/spec"
-	"github.com/abhinavcdev/sloeval/pkg/api/v1alpha1"
+	"github.com/k8capsule/sloeval/internal/diag"
+	"github.com/k8capsule/sloeval/internal/spec"
+	"github.com/k8capsule/sloeval/pkg/api/v1alpha1"
 )
 
 // Input is one file to validate.

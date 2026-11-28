@@ -6,9 +6,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/abhinavcdev/sloeval/internal/backend/prometheus"
-	"github.com/abhinavcdev/sloeval/internal/ir"
-	"github.com/abhinavcdev/sloeval/internal/semconv"
+	"github.com/k8capsule/sloeval/internal/backend/prometheus"
+	"github.com/k8capsule/sloeval/internal/ir"
+	"github.com/k8capsule/sloeval/internal/semconv"
 )
 
 type sized struct {

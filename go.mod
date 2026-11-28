@@ -1,4 +1,4 @@
-module github.com/abhinavcdev/sloeval
+module github.com/k8capsule/sloeval
 
 go 1.24
 

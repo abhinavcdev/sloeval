@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/abhinavcdev/sloeval/internal/ir"
-	"github.com/abhinavcdev/sloeval/internal/semconv"
+	"github.com/k8capsule/sloeval/internal/ir"
+	"github.com/k8capsule/sloeval/internal/semconv"
 )
 
 // The promtool test file format.

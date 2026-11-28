@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/abhinavcdev/sloeval/internal/spec"
+	"github.com/k8capsule/sloeval/internal/spec"
 )
 
 // build parses YAML through the same decoding path as validation.

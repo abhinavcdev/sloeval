@@ -4,7 +4,7 @@ package main
 import (
 	"os"
 
-	"github.com/abhinavcdev/sloeval/internal/cli"
+	"github.com/k8capsule/sloeval/internal/cli"
 )
 
 func main() {
