@@ -61,8 +61,8 @@ docs/prompts/             per-phase task prompts
 
 ## Decisions from design 0001 (accepted)
 
-- API group `sloeval.dev` (placeholder until the domain is registered; must be
-  final before v0.1.0). Version `v1alpha1`, kind `AISLO`.
+- API group `sloeval.com` (the project's domain). Version `v1alpha1`, kind `AISLO`.
+- Container image: `ghcr.io/k8capsule/sloe`.
 - SLI kind is a keyed one-of under `sli:` (exactly one of latency, errorRatio,
   cost, evalScore, evalCoverage, toolSuccess, judgeAgreement).
 - `latency.source: client|server`, default `client`.

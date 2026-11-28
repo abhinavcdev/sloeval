@@ -33,7 +33,7 @@ and merge `out/alertmanager/routes.yaml` into your Alertmanager config.
 A minimal spec:
 
 ```yaml
-apiVersion: sloeval.dev/v1alpha1
+apiVersion: sloeval.com/v1alpha1
 kind: AISLO
 metadata:
   name: chat

@@ -1,4 +1,4 @@
-apiVersion: sloeval.dev/v1
+apiVersion: sloeval.com/v1
 kind: AISLO
 metadata:
   name: demo

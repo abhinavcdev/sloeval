@@ -9,4 +9,4 @@ import _ "embed"
 var JSON []byte
 
 // ID is the schema's $id.
-const ID = "https://sloeval.dev/schemas/aislo/v1alpha1.json"
+const ID = "https://sloeval.com/schemas/aislo/v1alpha1.json"

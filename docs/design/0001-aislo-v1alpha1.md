@@ -8,7 +8,7 @@ The plain file and the Kubernetes CRD use the same document. A file that
 `kubectl apply` accepts also works with `sloe validate`.
 
 ```yaml
-apiVersion: sloeval.dev/v1alpha1      # API group: open question Q1
+apiVersion: sloeval.com/v1alpha1      # API group: open question Q1
 kind: AISLO
 metadata:
   name: support-agent
@@ -113,7 +113,7 @@ Notes:
 package v1alpha1
 
 const (
-	Group      = "sloeval.dev" // Q1
+	Group      = "sloeval.com" // Q1
 	Version    = "v1alpha1"
 	APIVersion = Group + "/" + Version
 	Kind       = "AISLO"
@@ -282,13 +282,13 @@ schemas don't support (`$defs`/`$ref`, `oneOf` with `required`).
 ```json
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://sloeval.dev/schemas/aislo/v1alpha1.json",
+  "$id": "https://sloeval.com/schemas/aislo/v1alpha1.json",
   "title": "AISLO",
   "type": "object",
   "additionalProperties": false,
   "required": ["apiVersion", "kind", "metadata", "spec"],
   "properties": {
-    "apiVersion": { "const": "sloeval.dev/v1alpha1" },
+    "apiVersion": { "const": "sloeval.com/v1alpha1" },
     "kind":       { "const": "AISLO" },
     "metadata": {
       "type": "object",
@@ -508,7 +508,7 @@ CI tools (installed as binaries, not Go deps): `golangci-lint`, `promtool`
 
 ## 7. Open questions
 
-- **Q1 API group/domain.** `sloeval.dev` is a placeholder. A CRD group
+- **Q1 API group/domain.** `sloeval.com` is a placeholder. A CRD group
   should be a domain you control. What should it be?
 - **Q2 Metric naming.** Prometheus 3 / OTLP ingestion can keep UTF-8 names
   (`gen_ai.client.operation.duration`) or translate them
@@ -533,9 +533,8 @@ CI tools (installed as binaries, not Go deps): `golangci-lint`, `promtool`
 
 ## 8. Decisions on open questions
 
-- **Q1 API group:** `sloeval.dev`, provided the owner registers that domain
-  before v0.1.0. If they don't, change the single `Group` constant and the
-  schema `const` before the first release. After the release it's a breaking change.
+- **Q1 API group:** `sloeval.com`, the project's domain (decided
+  2026-11-28; it replaced the `sloeval.dev` placeholder before any release).
 - **Q2 Metric names:** both are supported. This is a CLI/compile option,
   `--metric-naming=underscore|utf8` (default `underscore`), not a spec field:
   naming depends on how the backend ingests, not on the SLO. Both forms live
@@ -581,4 +580,4 @@ CI tools (installed as binaries, not Go deps): `golangci-lint`, `promtool`
   proposed in design 0002 section 2.
 - **The CI trigger** also runs on pushes to `claude/**` branches, so work branches
   get CI without opening a PR.
-- **API group:** still a placeholder. The owner decides before v0.1.0.
+- **API group:** `sloeval.com`, decided 2026-11-28. The project owns that domain.

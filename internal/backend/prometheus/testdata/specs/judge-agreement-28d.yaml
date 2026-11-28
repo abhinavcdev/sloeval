@@ -1,4 +1,4 @@
-apiVersion: sloeval.dev/v1alpha1
+apiVersion: sloeval.com/v1alpha1
 kind: AISLO
 metadata:
   name: judge

@@ -5,7 +5,7 @@
 # Latency, cost and score thresholds sit on histogram bucket boundaries
 # (OTel GenAI semconv advisory buckets, or sloe connector defaults), because
 # a Prometheus "le" matcher can only measure at a boundary.
-apiVersion: sloeval.dev/v1alpha1
+apiVersion: sloeval.com/v1alpha1
 kind: AISLO
 metadata:
   name: support-agent

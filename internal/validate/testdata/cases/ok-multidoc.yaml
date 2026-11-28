@@ -1,4 +1,4 @@
-apiVersion: sloeval.dev/v1alpha1
+apiVersion: sloeval.com/v1alpha1
 kind: AISLO
 metadata:
   name: demo
@@ -12,7 +12,7 @@ spec:
           stage: ttft
           threshold: 640ms
 ---
-apiVersion: sloeval.dev/v1alpha1
+apiVersion: sloeval.com/v1alpha1
 kind: AISLO
 metadata:
   name: demo-2

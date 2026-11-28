@@ -2,9 +2,8 @@ package v1alpha1
 
 // API identity.
 const (
-	// Group is the API group. Placeholder until the domain is registered;
-	// it must be final before v0.1.0 (design 0001, Q1).
-	Group = "sloeval.dev"
+	// Group is the API group (the project owns sloeval.com).
+	Group = "sloeval.com"
 	// Version is the API version.
 	Version = "v1alpha1"
 	// APIVersion is the value of the apiVersion field.

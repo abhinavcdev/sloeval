@@ -27,7 +27,7 @@ func build(t *testing.T, src string) *Spec {
 	return s
 }
 
-const head = `apiVersion: sloeval.dev/v1alpha1
+const head = `apiVersion: sloeval.com/v1alpha1
 kind: AISLO
 metadata: {name: demo}
 spec:
@@ -35,7 +35,7 @@ spec:
 `
 
 func TestObjectiveWindowAndIDs(t *testing.T) {
-	s := build(t, `apiVersion: sloeval.dev/v1alpha1
+	s := build(t, `apiVersion: sloeval.com/v1alpha1
 kind: AISLO
 metadata: {name: demo, namespace: team-a}
 spec:

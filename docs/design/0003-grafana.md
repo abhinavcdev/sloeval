@@ -171,7 +171,7 @@ datasource variable is the only variable.
   for tag pushes. No secrets beyond `GITHUB_TOKEN`.
 - Signing (cosign keyless) and provenance attestations are Phase 7.
 - **Tagging:** I won't push `v0.1.0`. You tag it when you're ready. The API
-  group (`sloeval.dev`) has to be final before then.
+  group is `sloeval.com`.
 
 ## 8. Commits (after approval)
 

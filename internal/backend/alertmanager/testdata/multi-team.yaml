@@ -1,4 +1,4 @@
-apiVersion: sloeval.dev/v1alpha1
+apiVersion: sloeval.com/v1alpha1
 kind: AISLO
 metadata:
   name: chat
@@ -17,7 +17,7 @@ spec:
         page: {disabled: true}
       sli: {latency: {stage: end_to_end, threshold: 2.56s}}
 ---
-apiVersion: sloeval.dev/v1alpha1
+apiVersion: sloeval.com/v1alpha1
 kind: AISLO
 metadata:
   name: search
@@ -28,7 +28,7 @@ spec:
       objective: 99
       sli: {toolSuccess: {}}
 ---
-apiVersion: sloeval.dev/v1alpha1
+apiVersion: sloeval.com/v1alpha1
 kind: AISLO
 metadata:
   name: batch

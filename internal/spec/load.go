@@ -97,7 +97,7 @@ func Load(file string, data []byte) ([]*Document, []diag.Diagnostic) {
 		diags = append(diags, diag.Diagnostic{
 			Severity: diag.Error, File: file,
 			Message: "file contains no YAML documents",
-			Hint:    "add an AISLO document starting with apiVersion: sloeval.dev/v1alpha1 and kind: AISLO",
+			Hint:    "add an AISLO document starting with apiVersion: sloeval.com/v1alpha1 and kind: AISLO",
 		})
 	}
 	return docs, diags
