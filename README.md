@@ -1,36 +1,42 @@
 # sloeval
 
 `sloe` is an SLO compiler for LLM and agent systems. You write one AISLO
-spec, and `sloe` generates Prometheus recording rules, multi-window
-multi-burn-rate alerts (the Google SRE Workbook model) with `promtool` unit
-tests, and Alertmanager routing. Prometheus or Mimir does the runtime work;
-there is no sloe server in the request path.
+spec, and `sloe` generates:
+- Prometheus recording rules;
+- multi-window multi-burn-rate alerts (the Google SRE Workbook model), with
+  `promtool` unit tests for every alert;
+- Alertmanager routing;
+- Grafana dashboards.
+
+Prometheus or Mimir does the runtime work; there is no sloe server in the
+request path.
 
 Besides latency (time to first token, end to end) and error ratio, it has
-SLI templates for AI systems: cost per request or task, evaluation scores
-from OpenTelemetry `gen_ai.evaluation.result` events, evaluation coverage,
-tool success and LLM-judge agreement with human labels. Metric names follow
-the [OpenTelemetry GenAI semantic conventions](https://github.com/open-telemetry/semantic-conventions-genai)
+SLI templates for AI systems:
+- cost per request or task;
+- evaluation scores from OpenTelemetry `gen_ai.evaluation.result` events;
+- evaluation coverage;
+- tool success;
+- LLM-judge agreement with human labels.
+
+Metric names follow the
+[OpenTelemetry GenAI semantic conventions](https://github.com/open-telemetry/semantic-conventions-genai)
 (pinned to v0.1.0).
 
-> Status: early development (`v1alpha1`). Grafana dashboards, the OTel
-> Collector connector, the Python SDK and the Kubernetes operator are planned.
+> Status: early development (`v1alpha1`). The OTel Collector connector, the
+> Python SDK and the Kubernetes operator are planned.
 
 ## Quick start
 
+**1. Install.** Use a release binary, the container image, or Go:
+
 ```sh
 go install github.com/abhinavcdev/sloeval/cmd/sloe@latest
-
-sloe validate examples/specs/support-agent.yaml
-sloe generate -o out examples/specs/support-agent.yaml
-promtool check rules out/prometheus/*.rules.yaml
-promtool test rules out/prometheus/*.test.yaml
+# or
+docker run --rm -v "$PWD:/work" -w /work ghcr.io/k8capsule/sloe:latest validate specs/
 ```
 
-Then load `out/prometheus/*.rules.yaml` into Prometheus or the Mimir ruler,
-and merge `out/alertmanager/routes.yaml` into your Alertmanager config.
-
-A minimal spec:
+**2. Write a spec.** A minimal one:
 
 ```yaml
 apiVersion: sloeval.com/v1alpha1
@@ -52,8 +58,45 @@ spec:
 ```
 
 The same document works as a plain file or as a Kubernetes custom resource.
-See [`examples/specs/support-agent.yaml`](examples/specs/support-agent.yaml)
-for every SLI kind, and [`docs/design/`](docs/design) for the design.
+[`examples/specs/support-agent.yaml`](examples/specs/support-agent.yaml)
+uses every SLI kind.
+
+**3. Validate and generate:**
+
+```sh
+sloe validate specs/
+sloe generate -o out specs/
+```
+
+`out/` then contains:
+- `prometheus/<id>.rules.yaml`: recording rules and alerts;
+- `prometheus/<id>.test.yaml`: promtool tests for every alert;
+- `alertmanager/routes.yaml`: a routing snippet with placeholder receivers;
+- `grafana/<id>.json`: one dashboard per spec;
+- `grafana/overview.json`: one dashboard across all specs.
+
+**4. Test and load the rules:**
+
+```sh
+promtool check rules out/prometheus/*.rules.yaml
+promtool test rules out/prometheus/*.test.yaml
+# Prometheus: add out/prometheus/*.rules.yaml to rule_files and reload.
+# Mimir:
+mimirtool rules load out/prometheus/*.rules.yaml
+```
+
+**5. Route alerts.** Merge `out/alertmanager/routes.yaml` into your
+Alertmanager config, then add integrations to the placeholder receivers.
+
+**6. Import the dashboards.** Use Grafana's UI (Dashboards -> New -> Import),
+file provisioning, or the HTTP API. Each dashboard asks for a Prometheus
+datasource through its `datasource` variable.
+
+## Reference
+
+- [SLI reference](docs/sli-reference.md): the exact PromQL for every SLI kind.
+- [Metric labels](docs/labels.md): the allowlist, and why it exists.
+- [Design documents](docs/design).
 
 ## Requirements on your telemetry
 

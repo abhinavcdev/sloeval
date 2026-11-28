@@ -16,28 +16,58 @@ import (
 	"github.com/abhinavcdev/sloeval/internal/suggest"
 )
 
-// allowed is the label allowlist. Adding a key needs a cardinality
-// justification in review.
-var allowed = []string{
+// Entry is one allowlisted key with the reason its cardinality is bounded.
+type Entry struct {
+	Key, Why string
+}
+
+// entries is the label allowlist. Adding a key needs a cardinality
+// justification in review; it is published in docs/labels.md.
+var entries = []Entry{
 	// Ownership and routing (static labels, set by the spec author).
-	"team",
-	"tier",
-	"env",
-	"severity",
+	{"team", "set by the spec author; one value per owning team"},
+	{"tier", "set by the spec author; a handful of service tiers"},
+	{"env", "set by the spec author; a handful of environments"},
+	{"severity", "alert routing; a handful of severities"},
 	// Resource attributes, as promoted by OTLP ingestion.
-	semconv.PromLabel(semconv.AttrServiceName),
-	semconv.PromLabel(semconv.AttrDeploymentEnvironment),
+	{semconv.PromLabel(semconv.AttrServiceName), "resource attribute; one value per service"},
+	{semconv.PromLabel(semconv.AttrDeploymentEnvironment), "resource attribute; a handful of environments"},
 	// GenAI attributes with bounded cardinality.
-	semconv.PromLabel(semconv.AttrOperationName),
-	semconv.PromLabel(semconv.AttrProviderName),
-	semconv.PromLabel(semconv.AttrRequestModel),
-	semconv.PromLabel(semconv.AttrResponseModel),
-	semconv.PromLabel(semconv.AttrAgentName),
-	semconv.PromLabel(semconv.AttrToolName),
-	semconv.PromLabel(semconv.AttrToolType),
-	semconv.PromLabel(semconv.AttrEvaluationName),
-	semconv.PromLabel(semconv.AttrEvaluationScoreLabel),
-	semconv.PromLabel(semconv.AttrErrorType),
+	{semconv.PromLabel(semconv.AttrOperationName), "a fixed set of operation names (chat, invoke_agent, execute_tool, ...)"},
+	{semconv.PromLabel(semconv.AttrProviderName), "a fixed set of model providers"},
+	{semconv.PromLabel(semconv.AttrRequestModel), "the models a service is configured to call"},
+	{semconv.PromLabel(semconv.AttrResponseModel), "model versions returned by providers; bounded by the requested models"},
+	{semconv.PromLabel(semconv.AttrAgentName), "semconv requires a low-cardinality agent name"},
+	{semconv.PromLabel(semconv.AttrToolName), "the tools registered with an agent"},
+	{semconv.PromLabel(semconv.AttrToolType), "a fixed set of tool types (function, extension, datastore)"},
+	{semconv.PromLabel(semconv.AttrEvaluationName), "the evaluators a team runs"},
+	{semconv.PromLabel(semconv.AttrEvaluationScoreLabel), "semconv requires low-cardinality labels (pass, fail, relevant, ...)"},
+	{semconv.PromLabel(semconv.AttrErrorType), "error classes, not messages; instrumentations document the values"},
+}
+
+var allowed = func() []string {
+	out := make([]string, len(entries))
+	for i, e := range entries {
+		out[i] = e.Key
+	}
+	return out
+}()
+
+// Entries returns the allowlist with reasons, in documentation order.
+func Entries() []Entry { return slices.Clone(entries) }
+
+// Reserved returns the reserved exact keys and prefixes.
+func Reserved() (exact, prefixes []string) {
+	return slices.Clone(reservedExact), slices.Clone(reservedPrefixes)
+}
+
+// Denied returns the unbounded-key substrings and their reasons.
+func Denied() []Entry {
+	out := make([]Entry, len(unbounded))
+	for i, u := range unbounded {
+		out[i] = Entry{Key: u.substr, Why: u.why}
+	}
+	return out
 }
 
 // Allowed returns a sorted copy of the allowlist.
