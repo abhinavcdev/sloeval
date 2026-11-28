@@ -1,6 +1,16 @@
 # 0003: Grafana dashboards, docs and the v0.1.0 release
 
-Status: **proposed** (Phase 2, step 1, awaiting approval)
+Status: **accepted** (2026-11-28). Decisions on section 9:
+- **G1:** GoReleaser, Syft and the Buildx image are approved.
+- **G2:** no dashboard-linter. Its default rules expect exporter-style
+  dashboards (`job`/`instance` variables) and would need per-file
+  exclusions. The query-reference and structural tests in section 5 cover
+  what matters here. The compose-based e2e moves to Phase 3, where it joins
+  the OTLP -> Prometheus e2e and can exercise real ingested metrics.
+- **G3:** the image is `ghcr.io/k8capsule/sloe`.
+- **G4:** keep the `$model` variable. It is omitted in `utf8` naming mode,
+  because `label_values()` with dotted label names isn't reliable across
+  Grafana versions.
 
 Builds on 0001 and 0002 (both accepted). The dashboards themselves need no
 new Go dependencies. The release tooling in section 7 is a set of CI tools,
@@ -160,7 +170,7 @@ datasource variable is the only variable.
 |---|---|---|---|
 | GoReleaser (OSS) | multi-arch builds (linux/darwin/windows × amd64/arm64), archives, `checksums.txt`, GitHub release | MIT | `goreleaser/goreleaser-action`, pinned version, in a `release.yml` workflow on `v*` tags |
 | Syft | an SBOM per archive (SPDX JSON), through GoReleaser's `sboms` | Apache-2.0 | `anchore/sbom-action/download-syft`, pinned |
-| Docker Buildx | multi-arch image `ghcr.io/abhinavcdev/sloe:<tag>` on `gcr.io/distroless/static` (nonroot) | n/a | GoReleaser `dockers` + `docker_manifests` |
+| Docker Buildx | multi-arch image `ghcr.io/k8capsule/sloe:<tag>` on `gcr.io/distroless/static` (nonroot) | n/a | GoReleaser `dockers` + `docker_manifests` |
 
 - The version is set through `-ldflags -X …/internal/cli.Version={{.Version}}`.
   The binary is built with `CGO_ENABLED=0` and `-trimpath`, for reproducible builds.
