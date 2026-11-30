@@ -47,12 +47,12 @@ dependencies:
 ## Labels and privacy
 
 Never put prompts, completions, user IDs, session IDs or other free text into
-metric labels. The compiler enforces an allowlist in `internal/labels`; adding a
+metric labels. The compiler enforces an allowlist in `pkg/labels`; adding a
 key there needs a justification of its cardinality in the PR.
 
 ## OpenTelemetry GenAI semantic conventions
 
-All semconv names live in `internal/semconv/semconv.go`. Do not hard-code a
+All semconv names live in `pkg/semconv/semconv.go`. Do not hard-code a
 `gen_ai.*` name anywhere else.
 
 ## License

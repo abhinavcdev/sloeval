@@ -11,7 +11,7 @@ Step 1: write docs/design/0007-backends.md, then show it to me and wait for appr
   - Choose the output form (API JSON vs Terraform HCL) and justify it.
   - Metric-based SLOs plus burn-rate monitors.
   - Metric names and tag mapping from OTel GenAI metrics as ingested by Datadog. Pin the
-    mapping in internal/semconv, not in the backend.
+    mapping in pkg/semconv, not in the backend.
   - The label allowlist applies to tags too.
 - The backend interface, and how `sloe generate --backend=...` selects backends.
 

@@ -2,7 +2,7 @@ package prometheus
 
 import (
 	"github.com/k8capsule/sloeval/internal/ir"
-	"github.com/k8capsule/sloeval/internal/semconv"
+	"github.com/k8capsule/sloeval/pkg/semconv"
 )
 
 // SeriesSelector renders an IR series selector (name{matchers}) in naming

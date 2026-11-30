@@ -1,6 +1,6 @@
 # 0004: OpenTelemetry Collector connector
 
-Status: **proposed** (Phase 3, step 1, awaiting approval)
+Status: **accepted** (2026-11-30). C1 dependencies approved; C2 `--connector-config` flag; C3 nightly compose e2e deferred until the connector is stable (not in Phase 3); C4 rely on the SDK copying operation attributes onto evaluation log records.
 
 The `sloe` connector turns GenAI traces and evaluation events into the
 `sloe_*` metrics that the Phase 1 rules read. It can also derive two

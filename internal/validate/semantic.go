@@ -10,11 +10,11 @@ import (
 	"time"
 
 	"github.com/k8capsule/sloeval/internal/diag"
-	"github.com/k8capsule/sloeval/internal/labels"
-	"github.com/k8capsule/sloeval/internal/semconv"
 	"github.com/k8capsule/sloeval/internal/sli"
 	"github.com/k8capsule/sloeval/internal/spec"
 	"github.com/k8capsule/sloeval/pkg/api/v1alpha1"
+	"github.com/k8capsule/sloeval/pkg/labels"
+	"github.com/k8capsule/sloeval/pkg/semconv"
 )
 
 const (

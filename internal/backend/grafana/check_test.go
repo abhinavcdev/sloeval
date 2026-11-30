@@ -10,8 +10,8 @@ import (
 
 	"github.com/k8capsule/sloeval/internal/backend/prometheus"
 	"github.com/k8capsule/sloeval/internal/ir"
-	"github.com/k8capsule/sloeval/internal/labels"
-	"github.com/k8capsule/sloeval/internal/semconv"
+	"github.com/k8capsule/sloeval/pkg/labels"
+	"github.com/k8capsule/sloeval/pkg/semconv"
 )
 
 var (

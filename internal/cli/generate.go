@@ -12,8 +12,8 @@ import (
 	"github.com/k8capsule/sloeval/internal/backend/prometheus"
 	"github.com/k8capsule/sloeval/internal/diag"
 	"github.com/k8capsule/sloeval/internal/ir"
-	"github.com/k8capsule/sloeval/internal/semconv"
 	"github.com/k8capsule/sloeval/internal/validate"
+	"github.com/k8capsule/sloeval/pkg/semconv"
 )
 
 func runGenerate(args []string, env Env) int {

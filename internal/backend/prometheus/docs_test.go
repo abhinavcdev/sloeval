@@ -8,9 +8,9 @@ import (
 
 	"github.com/k8capsule/sloeval/internal/golden"
 	"github.com/k8capsule/sloeval/internal/ir"
-	"github.com/k8capsule/sloeval/internal/semconv"
 	"github.com/k8capsule/sloeval/internal/sli"
 	"github.com/k8capsule/sloeval/internal/validate"
+	"github.com/k8capsule/sloeval/pkg/semconv"
 )
 
 type refEntry struct {

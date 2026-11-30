@@ -10,8 +10,8 @@ import (
 	"time"
 
 	"github.com/k8capsule/sloeval/internal/ir"
-	"github.com/k8capsule/sloeval/internal/semconv"
 	"github.com/k8capsule/sloeval/pkg/api/v1alpha1"
+	"github.com/k8capsule/sloeval/pkg/semconv"
 )
 
 // Options control rendering.

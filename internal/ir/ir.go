@@ -14,9 +14,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/k8capsule/sloeval/internal/semconv"
 	"github.com/k8capsule/sloeval/internal/sli"
 	"github.com/k8capsule/sloeval/pkg/api/v1alpha1"
+	"github.com/k8capsule/sloeval/pkg/semconv"
 )
 
 // Labels set by sloe on every generated series.

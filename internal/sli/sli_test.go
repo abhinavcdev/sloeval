@@ -3,8 +3,8 @@ package sli
 import (
 	"testing"
 
-	"github.com/k8capsule/sloeval/internal/semconv"
 	"github.com/k8capsule/sloeval/pkg/api/v1alpha1"
+	"github.com/k8capsule/sloeval/pkg/semconv"
 )
 
 func TestLatencyMetric(t *testing.T) {
