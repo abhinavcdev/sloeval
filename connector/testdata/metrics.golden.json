@@ -4,15 +4,15 @@
       "resource": {
         "attributes": [
           {
-            "key": "service.name",
-            "value": {
-              "stringValue": "support-agent"
-            }
-          },
-          {
             "key": "deployment.environment.name",
             "value": {
               "stringValue": "prod"
+            }
+          },
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "support-agent"
             }
           }
         ]

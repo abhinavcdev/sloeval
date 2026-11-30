@@ -135,7 +135,7 @@ func (a *aggregator) emit(now pcommon.Timestamp) pmetric.Metrics {
 	for _, rk := range rkeys {
 		rs := a.resources[rk]
 		rm := out.ResourceMetrics().AppendEmpty()
-		rs.attrs.CopyTo(rm.Resource().Attributes())
+		copySorted(rs.attrs, rm.Resource().Attributes())
 		sm := rm.ScopeMetrics().AppendEmpty()
 		sm.Scope().SetName(ScopeName)
 		names := make([]string, 0, len(rs.metrics))
@@ -184,6 +184,21 @@ func (a *aggregator) emit(now pcommon.Timestamp) pmetric.Metrics {
 		}
 	}
 	return out
+}
+
+// copySorted copies src into dst with keys in sorted order, so output is
+// deterministic regardless of the input's attribute order.
+func copySorted(src, dst pcommon.Map) {
+	keys := make([]string, 0, src.Len())
+	src.Range(func(k string, _ pcommon.Value) bool {
+		keys = append(keys, k)
+		return true
+	})
+	sort.Strings(keys)
+	for _, k := range keys {
+		v, _ := src.Get(k)
+		v.CopyTo(dst.PutEmpty(k))
+	}
 }
 
 func setAttrs(m pcommon.Map, as []attr) {
