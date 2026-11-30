@@ -1,0 +1,43 @@
+# Example Collector config for otelcol-sloe. Traces and logs (evaluation
+# events) go to the sloe connector; its metrics go to Prometheus.
+receivers:
+  otlp:
+    protocols:
+      grpc: {endpoint: 0.0.0.0:4317}
+      http: {endpoint: 0.0.0.0:4318}
+
+processors:
+  memory_limiter: {check_interval: 1s, limit_percentage: 80, spike_limit_percentage: 20}
+  batch: {}
+
+connectors:
+  sloe:
+    price_table: ./examples/prices.example.yaml   # EXAMPLE prices; use your own
+    metrics_flush_interval: 15s
+    derive:
+      time_to_first_chunk: false     # enable if your instrumentation doesn't emit the metric
+      execute_tool_duration: false
+
+exporters:
+  prometheus:
+    endpoint: 0.0.0.0:8889
+    # Turn the resource attributes sloe selectors use into labels
+    # (service_name, deployment_environment_name).
+    resource_constant_labels:
+      included: [service.name, deployment.environment.name]
+  debug: {verbosity: basic}
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter]
+      exporters: [sloe]
+    logs:
+      receivers: [otlp]
+      processors: [memory_limiter]
+      exporters: [sloe]
+    metrics:
+      receivers: [sloe]
+      processors: [memory_limiter, batch]
+      exporters: [prometheus]
