@@ -1,0 +1,9 @@
+apiVersion: sloeval.com/v1alpha1
+kind: AISLO
+metadata: {name: overrides}
+spec:
+  service: chat
+  slos:
+    - name: helpful
+      objective: 90
+      sli: {evalScore: {evaluator: helpfulness, minScore: 0.72}}

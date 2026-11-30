@@ -319,3 +319,37 @@ func (m Metric) Count(n Naming) string { return m.Base(n) + "_count" }
 
 // Sum returns the histogram _sum series name.
 func (m Metric) Sum(n Naming) string { return m.Base(n) + "_sum" }
+
+// BucketKeys names the histograms whose bucket boundaries the sloe connector
+// can override (connector config `buckets.<key>`). The compiler reads the
+// same keys from `--connector-config` so threshold checks and `le` matchers
+// use the boundaries the connector actually emits.
+var BucketKeys = map[string]Metric{
+	"request_cost_usd":      CostPerRequest,
+	"task_cost_usd":         CostPerTask,
+	"evaluation_score":      EvaluationScore,
+	"time_to_first_chunk":   ClientTimeToFirstChunk,
+	"execute_tool_duration": ExecuteToolDuration,
+}
+
+// Buckets holds bucket boundary overrides by metric name.
+type Buckets map[string][]float64
+
+// For returns the boundaries for m: the override if set, else the defaults.
+func (b Buckets) For(m Metric) []float64 {
+	if v, ok := b[m.Name]; ok {
+		return v
+	}
+	return m.Buckets
+}
+
+// BucketsFromKeys converts overrides keyed by BucketKeys into Buckets.
+func BucketsFromKeys(byKey map[string][]float64) Buckets {
+	out := Buckets{}
+	for k, v := range byKey {
+		if m, ok := BucketKeys[k]; ok {
+			out[m.Name] = v
+		}
+	}
+	return out
+}

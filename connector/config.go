@@ -22,9 +22,9 @@ type Config struct {
 	Tasks               TasksConfig       `mapstructure:"tasks"`
 	Evaluations         EvaluationsConfig `mapstructure:"evaluations"`
 	Derive              DeriveConfig      `mapstructure:"derive"`
-	// Buckets overrides histogram bucket boundaries by key (see BucketKeys).
-	// Pass the same file to `sloe validate --connector-config` so threshold
-	// checks use these boundaries.
+	// Buckets overrides histogram bucket boundaries by key.
+	// Keys are semconv.BucketKeys. Pass the same file to `sloe validate
+	// --connector-config` so threshold checks use these boundaries.
 	Buckets map[string][]float64 `mapstructure:"buckets"`
 	// MaxSeriesPerMetric caps distinct attribute sets per metric.
 	MaxSeriesPerMetric int `mapstructure:"max_series_per_metric"`
@@ -48,15 +48,6 @@ type EvaluationsConfig struct {
 type DeriveConfig struct {
 	TimeToFirstChunk    bool `mapstructure:"time_to_first_chunk"`
 	ExecuteToolDuration bool `mapstructure:"execute_tool_duration"`
-}
-
-// BucketKeys maps bucket override keys to the metrics they configure.
-var BucketKeys = map[string]semconv.Metric{
-	"request_cost_usd":      semconv.CostPerRequest,
-	"task_cost_usd":         semconv.CostPerTask,
-	"evaluation_score":      semconv.EvaluationScore,
-	"time_to_first_chunk":   semconv.ClientTimeToFirstChunk,
-	"execute_tool_duration": semconv.ExecuteToolDuration,
 }
 
 func createDefaultConfig() *Config {
@@ -94,7 +85,7 @@ func (c *Config) Validate() error {
 	sort.Strings(keys)
 	for _, k := range keys {
 		b := c.Buckets[k]
-		if _, ok := BucketKeys[k]; !ok {
+		if _, ok := semconv.BucketKeys[k]; !ok {
 			errs = append(errs, fmt.Errorf("buckets.%s: unknown key (known: %s)", k, bucketKeyList()))
 			continue
 		}
@@ -115,8 +106,8 @@ func hasDup(b []float64) bool {
 }
 
 func bucketKeyList() string {
-	keys := make([]string, 0, len(BucketKeys))
-	for k := range BucketKeys {
+	keys := make([]string, 0, len(semconv.BucketKeys))
+	for k := range semconv.BucketKeys {
 		keys = append(keys, k)
 	}
 	sort.Strings(keys)
@@ -125,12 +116,5 @@ func bucketKeyList() string {
 
 // buckets returns the boundaries for m, honoring overrides.
 func (c *Config) buckets(m semconv.Metric) []float64 {
-	for k, bm := range BucketKeys {
-		if bm.Name == m.Name {
-			if b, ok := c.Buckets[k]; ok {
-				return b
-			}
-		}
-	}
-	return m.Buckets
+	return semconv.BucketsFromKeys(c.Buckets).For(m)
 }

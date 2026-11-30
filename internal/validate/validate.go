@@ -11,6 +11,7 @@ import (
 	"github.com/k8capsule/sloeval/internal/diag"
 	"github.com/k8capsule/sloeval/internal/spec"
 	"github.com/k8capsule/sloeval/pkg/api/v1alpha1"
+	"github.com/k8capsule/sloeval/pkg/semconv"
 )
 
 // Input is one file to validate.
@@ -38,8 +39,17 @@ func (r Result) OK() bool {
 	return errs == 0
 }
 
-// Run validates all inputs. Diagnostics are sorted.
-func Run(inputs []Input) (Result, error) {
+// Options control validation.
+type Options struct {
+	// Buckets overrides histogram boundaries (from the connector config).
+	Buckets semconv.Buckets
+}
+
+// Run validates all inputs with default buckets. Diagnostics are sorted.
+func Run(inputs []Input) (Result, error) { return RunWith(inputs, Options{}) }
+
+// RunWith validates all inputs. Diagnostics are sorted.
+func RunWith(inputs []Input, opt Options) (Result, error) {
 	var res Result
 	type id struct{ ns, name string }
 	owners := map[id]string{}
@@ -47,7 +57,7 @@ func Run(inputs []Input) (Result, error) {
 		docs, diags := spec.Load(in.Name, in.Data)
 		res.Diagnostics = append(res.Diagnostics, diags...)
 		for _, d := range docs {
-			doc, ds, err := one(d)
+			doc, ds, err := one(d, opt)
 			if err != nil {
 				return Result{}, err
 			}
@@ -76,7 +86,7 @@ func Run(inputs []Input) (Result, error) {
 	return res, nil
 }
 
-func one(d *spec.Document) (Doc, []diag.Diagnostic, error) {
+func one(d *spec.Document, opt Options) (Doc, []diag.Diagnostic, error) {
 	schemaDiags, err := checkSchema(d)
 	if err != nil {
 		return Doc{}, nil, err
@@ -93,7 +103,7 @@ func one(d *spec.Document) (Doc, []diag.Diagnostic, error) {
 		bad[sd.Path] = true
 	}
 	out := schemaDiags
-	for _, sd := range checkSemantics(d, obj) {
+	for _, sd := range checkSemantics(d, obj, opt) {
 		if !bad[sd.Path] {
 			out = append(out, sd)
 		}

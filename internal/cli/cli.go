@@ -86,6 +86,7 @@ func runValidate(args []string, env Env) int {
 	fl := flag.NewFlagSet("validate", flag.ContinueOnError)
 	fl.SetOutput(env.Stderr)
 	format := fl.String("format", "text", "output format: text or json")
+	connCfg := fl.String("connector-config", "", "Collector config whose sloe connector bucket overrides the checks should use")
 	fl.Usage = func() {
 		fmt.Fprint(env.Stderr, `Usage: sloe validate [flags] <file|dir|->...
 
@@ -117,7 +118,12 @@ Flags:
 		fmt.Fprintf(env.Stderr, "sloe validate: %v\n", err)
 		return ExitUsage
 	}
-	res, err := validate.Run(inputs)
+	opt, err := validateOptions(*connCfg, env)
+	if err != nil {
+		fmt.Fprintf(env.Stderr, "sloe validate: %v\n", err)
+		return ExitUsage
+	}
+	res, err := validate.RunWith(inputs, opt)
 	if err != nil {
 		fmt.Fprintf(env.Stderr, "sloe validate: %v\n", err)
 		return ExitUsage
@@ -136,6 +142,21 @@ Flags:
 		return ExitError
 	}
 	return ExitOK
+}
+
+func validateOptions(connectorConfig string, env Env) (validate.Options, error) {
+	if connectorConfig == "" {
+		return validate.Options{}, nil
+	}
+	b, err := env.ReadFile(connectorConfig)
+	if err != nil {
+		return validate.Options{}, err
+	}
+	buckets, err := connectorBuckets(connectorConfig, b)
+	if err != nil {
+		return validate.Options{}, err
+	}
+	return validate.Options{Buckets: buckets}, nil
 }
 
 func readInputs(args []string, env Env) ([]validate.Input, error) {

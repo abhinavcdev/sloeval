@@ -30,10 +30,11 @@ type semanticChecker struct {
 	seen  map[string]bool // dedupe key: path + message
 
 	specSelector *v1alpha1.Selector
+	buckets      semconv.Buckets
 }
 
-func checkSemantics(doc *spec.Document, obj *v1alpha1.AISLO) []diag.Diagnostic {
-	c := &semanticChecker{doc: doc, seen: map[string]bool{}}
+func checkSemantics(doc *spec.Document, obj *v1alpha1.AISLO, opt Options) []diag.Diagnostic {
+	c := &semanticChecker{doc: doc, seen: map[string]bool{}, buckets: opt.Buckets}
 	c.run(obj)
 	return c.diags
 }
@@ -294,7 +295,7 @@ func (c *semanticChecker) sli(p spec.Path, s *v1alpha1.SLI) {
 		c.bucket(kp.Key("thresholdUSD"), s.Cost.ThresholdUSD, m, trimFloat)
 	case s.EvalScore != nil:
 		if ms := s.EvalScore.MinScore; ms != nil {
-			if lowest := semconv.EvaluationScore.Buckets[0]; *ms <= lowest {
+			if lowest := c.buckets.For(semconv.EvaluationScore)[0]; *ms <= lowest {
 				c.errorf(kp.Key("minScore"), fmt.Sprintf("use a minScore above %s, or passLabels for label-based evaluators", trimFloat(lowest)),
 					"minScore %v must be above the lowest score bucket boundary %s: failures are counted in the bucket below minScore",
 					*ms, trimFloat(lowest))
@@ -358,13 +359,14 @@ func carried(m semconv.Metric) []string {
 // bucket warns when v is not a bucket boundary of m: a histogram "le"
 // matcher only works at boundaries.
 func (c *semanticChecker) bucket(p spec.Path, v float64, m semconv.Metric, format func(float64) string) {
-	for _, b := range m.Buckets {
+	bounds := c.buckets.For(m)
+	for _, b := range bounds {
 		if math.Abs(b-v) <= 1e-9*math.Max(1, math.Abs(b)) {
 			return
 		}
 	}
 	lo, hi := math.NaN(), math.NaN()
-	for _, b := range m.Buckets {
+	for _, b := range bounds {
 		if b < v {
 			lo = b
 		} else if math.IsNaN(hi) {

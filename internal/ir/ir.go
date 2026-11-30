@@ -171,9 +171,18 @@ func Round(f float64) float64 { return math.Round(f*1e10) / 1e10 }
 // FormatFloat renders f without float noise or exponent.
 func FormatFloat(f float64) string { return strconv.FormatFloat(Round(f), 'f', -1, 64) }
 
-// Build converts a validated AISLO into IR. It returns an error only for
+// Options control IR building.
+type Options struct {
+	// Buckets overrides histogram boundaries (from the connector config).
+	Buckets semconv.Buckets
+}
+
+// Build converts a validated AISLO into IR with default buckets.
+func Build(obj *v1alpha1.AISLO) (*Spec, error) { return BuildWith(obj, Options{}) }
+
+// BuildWith converts a validated AISLO into IR. It returns an error only for
 // inputs validation should have rejected.
-func Build(obj *v1alpha1.AISLO) (*Spec, error) {
+func BuildWith(obj *v1alpha1.AISLO, opt Options) (*Spec, error) {
 	s := &Spec{
 		Namespace: obj.Metadata.Namespace,
 		Name:      obj.Metadata.Name,
@@ -186,7 +195,7 @@ func Build(obj *v1alpha1.AISLO) (*Spec, error) {
 		idPrefix = s.Namespace + "/" + s.Name
 	}
 	for i := range obj.Spec.SLOs {
-		slo, err := buildSLO(&obj.Spec, &obj.Spec.SLOs[i], idPrefix)
+		slo, err := buildSLO(&obj.Spec, &obj.Spec.SLOs[i], idPrefix, opt)
 		if err != nil {
 			return nil, fmt.Errorf("spec.slos[%d] (%s): %w", i, obj.Spec.SLOs[i].Name, err)
 		}
@@ -205,7 +214,7 @@ func Build(obj *v1alpha1.AISLO) (*Spec, error) {
 	return s, nil
 }
 
-func buildSLO(spec *v1alpha1.AISLOSpec, in *v1alpha1.SLO, idPrefix string) (*SLO, error) {
+func buildSLO(spec *v1alpha1.AISLOSpec, in *v1alpha1.SLO, idPrefix string, opt Options) (*SLO, error) {
 	windowStr := in.Window
 	if windowStr == "" {
 		windowStr = v1alpha1.DefaultWindow
@@ -225,7 +234,7 @@ func buildSLO(spec *v1alpha1.AISLOSpec, in *v1alpha1.SLO, idPrefix string) (*SLO
 		Window:      window,
 		Labels:      merge(spec.Labels, in.Labels),
 	}
-	out.SLI, err = buildSLI(&in.SLI, spec.Selector)
+	out.SLI, err = buildSLI(&in.SLI, spec.Selector, opt)
 	if err != nil {
 		return nil, err
 	}
@@ -326,9 +335,9 @@ func neg(t Term) Term          { t.Negative = true; return t }
 func zeroIfAbsent(t Term) Term { t.ZeroIfAbsent = true; return t }
 
 // bucketBelow returns the largest bucket boundary strictly below v.
-func bucketBelow(m semconv.Metric, v float64) (float64, bool) {
+func bucketBelow(bounds []float64, v float64) (float64, bool) {
 	best, ok := 0.0, false
-	for _, b := range m.Buckets {
+	for _, b := range bounds {
 		if b < v-1e-12 {
 			best, ok = b, true
 		}
@@ -336,7 +345,7 @@ func bucketBelow(m semconv.Metric, v float64) (float64, bool) {
 	return best, ok
 }
 
-func buildSLI(in *v1alpha1.SLI, specSel *v1alpha1.Selector) (SLI, error) {
+func buildSLI(in *v1alpha1.SLI, specSel *v1alpha1.Selector, opt Options) (SLI, error) {
 	base := selectorMatchers(specSel, in.Selector())
 	out := SLI{Kind: in.Kind(), Matchers: base}
 	switch {
@@ -384,7 +393,7 @@ func buildSLI(in *v1alpha1.SLI, specSel *v1alpha1.Selector) (SLI, error) {
 		ms := with(base, Matcher{Label: evalNameLabel, Op: Eq, Value: e.Evaluator})
 		if e.MinScore != nil {
 			m := semconv.EvaluationScore
-			below, ok := bucketBelow(m, *e.MinScore)
+			below, ok := bucketBelow(opt.Buckets.For(m), *e.MinScore)
 			if !ok {
 				return out, fmt.Errorf("minScore %v must be above the lowest bucket boundary of %s", *e.MinScore, m.Name)
 			}

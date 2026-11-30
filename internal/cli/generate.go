@@ -22,6 +22,7 @@ func runGenerate(args []string, env Env) int {
 	outDir := fl.String("o", "", "output directory (required)")
 	naming := fl.String("metric-naming", string(semconv.NamingUnderscore),
 		"Prometheus metric naming: underscore (UnderscoreEscapingWithSuffixes) or utf8 (NoUTF8EscapingWithSuffixes, experimental)")
+	connCfg := fl.String("connector-config", "", "Collector config whose sloe connector bucket overrides the rules should use")
 	fl.Usage = func() {
 		fmt.Fprint(env.Stderr, `Usage: sloe generate -o <dir> [flags] <file|dir|->...
 
@@ -61,7 +62,12 @@ Flags:
 		fmt.Fprintf(env.Stderr, "sloe generate: %v\n", err)
 		return ExitUsage
 	}
-	res, err := validate.Run(inputs)
+	vopt, err := validateOptions(*connCfg, env)
+	if err != nil {
+		fmt.Fprintf(env.Stderr, "sloe generate: %v\n", err)
+		return ExitUsage
+	}
+	res, err := validate.RunWith(inputs, vopt)
 	if err != nil {
 		fmt.Fprintf(env.Stderr, "sloe generate: %v\n", err)
 		return ExitUsage
@@ -84,7 +90,7 @@ Flags:
 	var specs []*ir.Spec
 	opt := prometheus.Options{Naming: n}
 	for _, d := range res.Docs {
-		s, err := ir.Build(d.AISLO)
+		s, err := ir.BuildWith(d.AISLO, ir.Options{Buckets: vopt.Buckets})
 		if err != nil {
 			fmt.Fprintf(env.Stderr, "%s: error: %v\n", d.Source.File, err)
 			return ExitError
