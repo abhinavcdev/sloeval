@@ -91,10 +91,20 @@ docs/prompts/             per-phase task prompts
 - Generated promtool tests: fire case per window pair, quiet case, no-traffic case,
   selector-checking value assertion. A golden scan test enforces the label allowlist.
 
+## Decisions from design 0004 (accepted)
+
+- Connector type `sloe` (traces+logs -> metrics), module connector/ (go 1.26), Collector v1.72.0/v0.166.0.
+- Names, attrs, buckets (`semconv.BucketKeys`) and allowlist come from pkg/semconv and pkg/labels.
+- Cost: tokens x user price table (input includes cached tokens); unknown model -> counted, no cost.
+- Task cost needs trace-ID load balancing; unpriced tasks are dropped and counted.
+- Derived TTFT / tool duration are opt-in. `--connector-config` passes bucket overrides to the compiler.
+- Tests: name contract vs prometheus/otlptranslator, golden OTLP JSON, e2e connector -> rules -> promtool.
+
 ## Commands
 
 ```sh
 make build test lint golden promtool promtool-check   # golden = UPDATE_GOLDEN=1 go test ./...
 go run ./cmd/sloe validate examples/specs/support-agent.yaml
 go run ./cmd/sloe generate -o out examples/specs/
+make connector-test connector-build                    # connector module (Go 1.26)
 ```

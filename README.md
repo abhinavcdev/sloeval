@@ -23,8 +23,12 @@ Metric names follow the
 [OpenTelemetry GenAI semantic conventions](https://github.com/open-telemetry/semantic-conventions-genai)
 (pinned to v0.1.0).
 
-> Status: early development (`v1alpha1`). The OTel Collector connector, the
-> Python SDK and the Kubernetes operator are planned.
+Metrics that instrumentations don't emit come from the
+[sloe OpenTelemetry Collector connector](connector/README.md): cost per
+request and task (token usage × your price table) and evaluation results.
+
+> Status: early development (`v1alpha1`). The Python SDK and the Kubernetes
+> operator are planned.
 
 ## Quick start
 

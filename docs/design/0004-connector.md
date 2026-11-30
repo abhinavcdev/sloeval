@@ -331,3 +331,34 @@ service:
   to copy them acceptable? The alternative is a stateful join of log records
   to spans by trace and span ID, which is bounded like the task buffer but
   adds latency and memory.
+
+## 10. Implementation notes (Phase 3)
+
+These are the changes from the text above, made while implementing:
+
+- **Self-metric labels.** There are no labels other than `reason`.
+  `unknown_model_total` is a plain counter, without provider and model
+  labels: a self-metric shouldn't take on the cardinality of the input.
+- **Unpriced tasks.** A task with any unpriced inference span is not recorded
+  (`otelcol_sloe_tasks_unpriced`), because a partial sum would understate
+  the cost.
+- **Tool span errors.** A tool span with an Error status and no `error.type`
+  gets `error.type=_OTHER`, the semconv fallback value.
+- **Bucket keys** live in `pkg/semconv` (`BucketKeys`, `Buckets`), shared
+  by the connector, `sloe validate` and `sloe generate`. `ir.BuildWith` uses
+  them for the evalScore bucket below `minScore`.
+- **The ocb manifest** names the import `sloeconnector`. The import path ends
+  in `/connector`, which would otherwise collide with the core `connector`
+  package in the generated code.
+- **The Prometheus exporter** example uses `resource_constant_labels`,
+  because `resource_to_telemetry_conversion` is disabled behind a feature gate
+  in v0.166.0.
+- **Linting.** The connector module needs golangci-lint built with Go 1.26.
+  CI uses v2.15.0 for both modules.
+- **Name contract result.** Prometheus' `otlptranslator` v1.0.0 agrees with
+  `pkg/semconv` for every metric, in both `UnderscoreEscapingWithSuffixes`
+  and `NoUTF8EscapingWithSuffixes`. This settles the `utf8` caveat from design
+  0002.
+- **Not run here.** The environment's permission policy doesn't allow
+  starting long-running servers, so the built `otelcol-sloe` was checked with
+  `validate`, not by running it. The compose e2e stays deferred (C3).
