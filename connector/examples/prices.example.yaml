@@ -1,0 +1,26 @@
+# EXAMPLE ONLY. These prices are illustrative and are NOT maintained by sloe.
+# Prices change and differ by contract: use your own, from your provider's
+# price list or invoice, and keep this file under change control.
+#
+# Prices are USD per 1M tokens. gen_ai.usage.input_tokens includes cached
+# tokens, so cache_read_input / cache_write_input replace the input price for
+# those tokens (both default to input). Lookup: exact model match first, then
+# the longest prefix; the latest effective_from not after the span's end wins.
+currency: USD
+prices:
+  - provider: openai
+    model: gpt-4o
+    effective_from: 2025-01-01
+    per_million_tokens:
+      input: 2.50
+      output: 10.00
+      cache_read_input: 1.25
+  - provider: anthropic
+    model: claude-sonnet-4
+    match: prefix
+    effective_from: 2025-05-22
+    per_million_tokens:
+      input: 3.00
+      output: 15.00
+      cache_read_input: 0.30
+      cache_write_input: 3.75
