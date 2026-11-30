@@ -59,7 +59,12 @@ jobs:
           working-directory: connector
           args: --config ../.golangci.yml
       - run: go mod verify
+      - name: install promtool for the e2e test
+        working-directory: .
+        run: ./hack/install-promtool.sh 3.5.0 .tools
       - run: go test -race -count=1 ./...
+        env:
+          SLOE_REQUIRE_PROMTOOL: "1"
       - name: golden files are up to date
         run: |
           UPDATE_GOLDEN=1 go test ./... >/dev/null

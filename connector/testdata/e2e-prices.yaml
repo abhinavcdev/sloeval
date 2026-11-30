@@ -1,0 +1,6 @@
+currency: USD
+prices:
+  - provider: openai
+    model: gpt-4o
+    effective_from: 2020-01-01
+    per_million_tokens: {input: 2, output: 8}

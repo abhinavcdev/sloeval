@@ -1,0 +1,29 @@
+# SLOs over metrics produced by the sloe connector (e2e_test.go).
+apiVersion: sloeval.com/v1alpha1
+kind: AISLO
+metadata:
+  name: e2e
+spec:
+  service: support-agent
+  selector:
+    matchLabels:
+      deployment_environment_name: prod
+  slos:
+    - name: request-cost
+      objective: 95
+      sli: {cost: {per: request, thresholdUSD: 0.01}}
+    - name: task-cost
+      objective: 95
+      sli: {cost: {per: task, thresholdUSD: 0.05}}
+    - name: helpfulness
+      objective: 90
+      sli: {evalScore: {evaluator: helpfulness, minScore: 0.7}}
+    - name: groundedness
+      objective: 90
+      sli: {evalScore: {evaluator: groundedness, passLabels: [grounded]}}
+    - name: ttft
+      objective: 99
+      sli: {latency: {stage: ttft, threshold: 0.64s}}
+    - name: tools
+      objective: 99
+      sli: {toolSuccess: {}}
